@@ -3,33 +3,89 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Samruddhi_Kotwal Portfolio</title>
+    <meta name="description" content="Portfolio of Samruddhi Kotwal, Python and backend developer.">
+    <title>Samruddhi Kotwal | Portfolio</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
-        body { background-color: #0f172a; color: white; line-height: 1.6; }
+        html { scroll-behavior: smooth; }
+        body { background-color: #0b1f1a; color: white; line-height: 1.6; }
+
+        a:focus-visible { outline: 2px solid #fbbf24; outline-offset: 3px; border-radius: 4px; }
 
         /* Navigation */
-        nav { display: flex; justify-content: space-between; padding: 2rem 10%; align-items: center; background: #2f4069; position: sticky; top: 0; }
-        .nav-links { display: flex; list-style: none; }
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 1.5rem 10%; background: #14403a;
+            position: sticky; top: 0; z-index: 100;
+        }
+        .nav-links { display: flex; list-style: none; flex-wrap: wrap; }
         .nav-links li { margin-left: 20px; }
-        .nav-links a { color: #38bdf8; text-decoration: none; font-weight: bold; }
+        .nav-links a { color: #fbbf24; text-decoration: none; font-weight: bold; }
+        .nav-links a:hover { text-decoration: underline; }
 
         /* Hero Section */
-        .hero { height: 70vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
-        .highlight { color: #38bdf8; }
+        .hero {
+            min-height: 70vh; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; text-align: center;
+        }
+        .highlight { color: #fbbf24; }
+        .hero p { max-width: 640px; }
         .social-links { margin-top: 20px; }
         .social-links a { color: white; margin: 0 10px; text-decoration: none; font-size: 1.1rem; }
+        .social-links a:hover { color: #fbbf24; }
 
         /* Sections */
-        section { padding: 80px 10%; }
-        h2 { text-align: center; margin-bottom: 40px; color: #38bdf8; }
+        section { padding: 80px 10%; scroll-margin-top: 90px; }
+        h2 { text-align: center; margin-bottom: 40px; color: #fbbf24; }
 
-        /* Skills & Projects Grid */
+        /* About */
+        .about { max-width: 760px; margin: 0 auto; text-align: center; color: #d5e8e0; }
+
+        /* Cards */
         .grid { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
-        .card { background: #1e293b; padding: 2rem; border-radius: 15px; width: 300px; transition: 0.3s; border: 1px solid transparent; }
-        .card:hover { transform: translateY(-10px); border: 1px solid #38bdf8; }
+        .card {
+            background: #12302a; padding: 2rem; border-radius: 15px; width: 300px;
+            transition: 0.3s; border: 1px solid transparent;
+        }
+        .card:hover { transform: translateY(-10px); border: 1px solid #fbbf24; }
+        .card h3 { margin-bottom: 10px; }
+        .card p { color: #d5e8e0; }
+        .card .stack { margin-top: 12px; font-size: 0.9rem; color: #fbbf24; }
+        .card .links { margin-top: 14px; }
+        .card .links a { color: #fbbf24; font-weight: bold; text-decoration: none; margin-right: 14px; }
+        .card .links a:hover { text-decoration: underline; }
 
-        footer { text-align: center; padding: 40px; background: #020617; }
+        /* Certifications */
+        .certs { max-width: 760px; margin: 0 auto; list-style: none; }
+        .certs li {
+            background: #12302a; padding: 14px 20px; border-radius: 10px; margin-bottom: 12px;
+            display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+        }
+        .certs span { color: #9fbfb3; }
+
+        /* Footer */
+        footer { text-align: center; padding: 40px 10%; background: #06130f; scroll-margin-top: 90px; }
+        footer p { max-width: 640px; margin: 0 auto; color: #d5e8e0; }
+        .btn {
+            display: inline-block; margin: 20px 6px 0; padding: 10px 22px;
+            border: 1px solid #fbbf24; border-radius: 8px; color: #fbbf24;
+            text-decoration: none; font-weight: bold; transition: 0.3s;
+        }
+        .btn:hover { background: #fbbf24; color: #0b1f1a; }
+
+        /* Mobile */
+        @media (max-width: 600px) {
+            nav { padding: 1rem 5%; flex-direction: column; gap: 8px; }
+            .nav-links li { margin: 0 10px; }
+            section { padding: 50px 5%; }
+            .card { width: 100%; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .card, .btn { transition: none; }
+            .card:hover { transform: none; }
+        }
     </style>
 </head>
 <body>
@@ -38,72 +94,108 @@
         <div class="logo"><strong>SK</strong></div>
         <ul class="nav-links">
             <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
             <li><a href="#skills">Skills</a></li>
+            <li><a href="#internships">Internships</a></li>
             <li><a href="#projects">Projects</a></li>
+            <li><a href="#certifications">Certifications</a></li>
             <li><a href="#contact">Contact</a></li>
         </ul>
     </nav>
 
     <section id="home" class="hero">
         <h1>Hi, I'm <span class="highlight">Samruddhi Kotwal</span></h1>
-        <p>B.Sc Computer Science Student | Python & Backend Developer</p>
+        <p>MCA Student | B.Sc Computer Science Graduate | Python &amp; Backend Developer</p>
         <div class="social-links">
-            <a href="https://www.linkedin.com/in/samruddhi-kotwal/">LinkedIn</a> | 
-            <a href="https://github.com/samruddhikotwal">GitHub</a> | 
-            <a href="mailto:samruddhikotwal0707@email.com">Email</a>
+            <a href="https://www.linkedin.com/in/samruddhi-kotwal/" target="_blank" rel="noopener">LinkedIn</a> |
+            <a href="https://github.com/samruddhikotwal" target="_blank" rel="noopener">GitHub</a> |
+            <a href="mailto:kotwalsamruddhi88@gmail.com">Email</a>
         </div>
+    </section>
+
+    <section id="about">
+        <h2>About Me</h2>
+        <p class="about">
+            I completed my B.Sc in Computer Science at JSPM University, Pune, and I'm now pursuing my MCA.
+            I enjoy building backend services and web applications with Python, Flask, and Java Spring Boot,
+            and I'm looking for an internship or junior developer role where I can keep learning and ship real features.
+        </p>
     </section>
 
     <section id="skills">
         <h2>My Technical Skills</h2>
         <div class="grid">
-            <div class="card"><h3>Backend</h3><p> Python/Flask, Java/SpringBoot, REST API, Hibernate</p></div>
-            <div class="card"><h3>Frontend</h3><p>React, HTML5, CSS3, JavaScript, Bootstrap</p></div>
-            <div class="card"><h3>Tools & Databases</h3><p>Git, GitHub, Vite, MySQL, MongoDB</p></div>
+            <div class="card"><h3>Languages &amp; Core</h3><p>Java, OOP, Data Structures, Python, JavaScript, SQL</p></div>
+            <div class="card"><h3>Backend</h3><p>Flask, Java/Spring Boot, Hibernate, RESTful APIs, JSON</p></div>
+            <div class="card"><h3>Frontend</h3><p>React.js (Basic), HTML5, CSS3, JavaScript, Bootstrap</p></div>
+            <div class="card"><h3>Databases</h3><p>MySQL, MongoDB, SQL, Relational Schema Design</p></div>
+            <div class="card"><h3>Tools &amp; Platforms</h3><p>Git, GitHub, Command Line, VS Code, Vite</p></div>
+        </div>
+    </section>
 
+    <section id="internships">
+        <h2>Internships</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>Python Development Internship</h3>
+                <p>Completed a one-month Python Programming internship at Oasis Infobyte (Aug 2026), building a voice assistant, BMI calculator, password generator, and chat app.</p>
+                <p class="stack">Python, Tkinter, speech_recognition, pyttsx3</p>
+            </div>
+            <div class="card">
+                <h3>Software Engineering Virtual Experience</h3>
+                <p>Completed the Forage Software Engineering program, practicing enterprise-style tasks such as REST API implementation, controller setup, and architecture workflows.</p>
+                <p class="stack">Java, REST API</p>
+            </div>
+            <div class="card">
+                <h3>Web Full Stack Developer Internship</h3>
+                <p>Completed a 10-week virtual internship through EduSkills Academy and AICTE, gaining practical exposure to full stack concepts.</p>
+                <p class="stack">HTML, CSS, JavaScript, React</p>
+            </div>
         </div>
     </section>
 
     <section id="projects">
-        <h2>Internships & Project </h2>
+        <h2>Projects</h2>
         <div class="grid">
             <div class="card">
-                <h3>Software Engineering Internship</h3>
-                <p>Gained hands-on experience with enterprise-style software tasks, including REST API implementation, controller setup, and architecture workflows.</p>
+                <h3>Personal Productivity &amp; Task Manager</h3>
+                <p>A task management application to add, prioritize, and track tasks, combining a web front end with Python logic and Excel-based data storage.</p>
+                <p class="stack">HTML, CSS, Python, Excel</p>
+                <div class="links">
+                    <a href="https://github.com/samruddhikotwal/Personal-Task-Manager" target="_blank" rel="noopener">GitHub</a>
+                </div>
             </div>
             <div class="card">
-                <h3>Web Full Stack Developer </h3>
-                <p>Completed a 10-week virtual internship as a Web Full Stack Developer through EduSkills Academy and AICTE, gaining practical exposure to full stack concepts.</p>
-            </div>
-           <div class="card">
-                <h3>📋 Personal Task Manager</h3>
-                <p>A responsive web application designed to boost personal productivity by organizing daily tasks, tracking completion statuses, and streamlining user workflow.</p>
+                <h3>WEARUP Online Store</h3>
+                <p>A full online store for fashion and lifestyle products, covering product browsing and a user-friendly shopping experience. Ongoing work on debugging and improving functionality and usability across pages.</p>
+                <!-- Add your tech stack here, for example: <p class="stack">HTML, CSS, JavaScript</p> -->
+                <!-- Paste your WEARUP GitHub URL below -->
+                <div class="links">
+                    <a href="#" target="_blank" rel="noopener">GitHub</a>
+                </div>
             </div>
         </div>
     </section>
 
+    <section id="certifications">
+        <h2>Certifications</h2>
+        <ul class="certs">
+            <li>Software Engineering (Forage) <span>Jul 2026</span></li>
+            <li>Industrial Internet of Things (IIT Kharagpur) <span>Jan-Apr 2026</span></li>
+            <li>Web Full Stack Developer (EduSkills Academy) <span>Apr-Jun 2025</span></li>
+            <li>Computer Network &amp; Internet Protocol (NPTEL) <span>Jan-Apr 2025</span></li>
+            <li>Java Certification Course (DataFlair) <span>Jan 2025</span></li>
+            <li>Network Security Associate (Fortinet) <span>Apr-Jun 2024</span></li>
+        </ul>
+    </section>
+
     <footer id="contact">
         <h2>Get In Touch</h2>
-        <p>I am currently seeking opportunities for <strong>Internships or Junior Developer roles</strong>. 
+        <p>I am currently seeking opportunities for <strong>Internships or Junior Developer roles</strong>.
            If you have any openings or would like to discuss my work, feel free to reach out!</p>
-        <br>
-        <a href="mailto:samruddhikotwal0707@gmail.com" 
-           style="color:#38bdf8; font-size: 1.2rem; text-decoration: none; font-weight: bold;">
-           Contact me via Email
-        </a>
-        <a href="Samruddhi_kotwal.pdf" target="_blank">Download Resume</a>
+        <a href="mailto:kotwalsamruddhi88@gmail.com" class="btn">Contact me via Email</a>
+        <a href="Samruddhi_Kotwal.pdf" target="_blank" rel="noopener" class="btn">Download Resume</a>
     </footer>
 
-    <script>
-        // Smooth scrolling for navigation links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
-                e.preventDefault();
-                document.querySelector(this.getAttribute('href')).scrollIntoView({
-                    behavior: 'smooth'
-                });
-            });
-        });
-    </script>
 </body>
 </html>
